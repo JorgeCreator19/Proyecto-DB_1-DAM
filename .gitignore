@@ -1,0 +1,20 @@
+# Credenciales
+.env
+*.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Datos generados con mi DNI
+datos_insert.sql
