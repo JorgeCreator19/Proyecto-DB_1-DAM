@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ecommerce_dam1 — Panel de Tienda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="logo">🛒 Mi Tienda</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-page="dashboard">
+                <span class="nav-emoji">📊</span> Dashboard
+            </button>
+            <button class="nav-item" data-page="productos">
+                <span class="nav-emoji">📦</span> Productos
+            </button>
+            <button class="nav-item" data-page="clientes">
+                <span class="nav-emoji">👥</span> Clientes
+            </button>
+            <button class="nav-item" data-page="pedidos">
+                <span class="nav-emoji">🧾</span> Pedidos
+            </button>
+            <button class="nav-item" data-page="nuevo-pedido">
+                <span class="nav-emoji">➕</span> Nuevo Pedido
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="theme-toggle" title="Cambiar tema">
+                <span class="theme-icon" id="theme-icon">☀️</span>
+                <span class="theme-label" id="theme-label">Modo claro</span>
+            </button>
+            <div class="db-status" id="db-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Conectando...</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ========== CONTENIDO PRINCIPAL ========== -->
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+            <header class="page-header">
+                <h1>Dashboard</h1>
+                <p class="page-subtitle">Resumen general de la tienda</p>
+            </header>
+
+            <div class="stats-grid" id="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Clientes activos</span>
+                    <span class="stat-value" id="stat-clientes">—</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Productos</span>
+                    <span class="stat-value" id="stat-productos">—</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Pedidos totales</span>
+                    <span class="stat-value" id="stat-pedidos">—</span>
+                </div>
+                <div class="stat-card highlight">
+                    <span class="stat-label">Ingresos</span>
+                    <span class="stat-value" id="stat-ingresos">—</span>
+                </div>
+                <div class="stat-card warning">
+                    <span class="stat-label">Pendientes</span>
+                    <span class="stat-value" id="stat-pendientes">—</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3 class="card-title">Ventas por mes</h3>
+                    <div class="chart-container" id="chart-ventas"></div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Más vendidos</h3>
+                    <div id="top-productos"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section class="page" id="page-productos">
+            <header class="page-header">
+                <h1>Productos</h1>
+                <div class="page-actions">
+                    <input type="text" class="input-search" id="productos-search" placeholder="Buscar producto...">
+                </div>
+            </header>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>SKU</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="productos-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="productos-pagination"></div>
+
+            <div class="modal-overlay" id="modal-producto">
+                <div class="modal">
+                    <button class="modal-close" onclick="closeModal('modal-producto')">&times;</button>
+                    <div id="modal-producto-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section class="page" id="page-clientes">
+            <header class="page-header">
+                <h1>Clientes</h1>
+                <div class="page-actions">
+                    <input type="text" class="input-search" id="clientes-search" placeholder="Buscar cliente...">
+                </div>
+            </header>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientes-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="clientes-pagination"></div>
+
+            <div class="modal-overlay" id="modal-cliente">
+                <div class="modal modal-wide">
+                    <button class="modal-close" onclick="closeModal('modal-cliente')">&times;</button>
+                    <div id="modal-cliente-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PEDIDOS -->
+        <section class="page" id="page-pedidos">
+            <header class="page-header">
+                <h1>Pedidos</h1>
+                <div class="page-actions">
+                    <select id="pedidos-estado-filter" class="input-select">
+                        <option value="">Todos</option>
+                        <option value="PENDIENTE">Pendiente</option>
+                        <option value="PAGADO">Pagado</option>
+                        <option value="ENVIADO">Enviado</option>
+                        <option value="CANCELADO">Cancelado</option>
+                        <option value="DEVUELTO">Devuelto</option>
+                    </select>
+                </div>
+            </header>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Pago</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="pedidos-body"></tbody>
+                </table>
+            </div>
+            <div class="pagination" id="pedidos-pagination"></div>
+
+            <div class="modal-overlay" id="modal-pedido">
+                <div class="modal modal-wide">
+                    <button class="modal-close" onclick="closeModal('modal-pedido')">&times;</button>
+                    <div id="modal-pedido-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NUEVO PEDIDO -->
+        <section class="page" id="page-nuevo-pedido">
+            <header class="page-header">
+                <h1>Crear Pedido</h1>
+                <p class="page-subtitle">Usa el procedimiento <code>crear_pedido_1linea</code></p>
+            </header>
+            <div class="card form-card">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>ID Cliente</label>
+                        <input type="number" id="np-cliente" min="1" placeholder="Ej: 1">
+                    </div>
+                    <div class="form-group">
+                        <label>ID Producto</label>
+                        <input type="number" id="np-producto" min="1" placeholder="Ej: 5">
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad</label>
+                        <input type="number" id="np-cantidad" min="1" value="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Método de pago</label>
+                        <select id="np-metodo" class="input-select">
+                            <option value="TARJETA">Tarjeta</option>
+                            <option value="PAYPAL">PayPal</option>
+                            <option value="TRANSFERENCIA">Transferencia</option>
+                            <option value="CONTRAREEMBOLSO">Contrareembolso</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ID Dirección <small>(opcional)</small></label>
+                        <input type="number" id="np-direccion" min="1" placeholder="Vacío = sin dirección">
+                    </div>
+                </div>
+                <button class="btn-primary" id="btn-crear-pedido">Crear Pedido</button>
+                <div id="pedido-result" class="result-box hidden"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
